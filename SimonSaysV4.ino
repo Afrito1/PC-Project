@@ -134,6 +134,15 @@ void setup() {
   strip11.begin();
   strip12.begin();
   strip13.begin();
+  
+    // --- Set brightness for ALL NeoPixel strips ---
+  uint8_t brightness = 128;  // 50%
+  strip8.setBrightness(brightness);
+  strip9.setBrightness(brightness);
+  strip10.setBrightness(brightness);
+  strip11.setBrightness(brightness);
+  strip12.setBrightness(brightness);
+  strip13.setBrightness(brightness);
 
   // Wake up MPU
   Wire.beginTransmission(MPU);
@@ -146,9 +155,10 @@ void setup() {
   // DF Player
   if (!myDFPlayer.begin(mySerial)) {
     while(true); // Stop here if init fails
+    Serial.println("waiting");
   }
   Serial.println("DFPlayer Mini online.");
-  myDFPlayer.volume(7);   // Volume (0-30)
+  myDFPlayer.volume(15);   // Volume (0-30)
 
   // --- COLOURS ---
   // myDFPlayer.playFolder(0, 0); //Yellow
@@ -583,8 +593,6 @@ void assignColors() {
   }
 }
 
-
-
 void startRound(){
   
   
@@ -629,14 +637,4 @@ void startRound(){
   turnOnAll();
   delay(500);
   myDFPlayer.stop();
-  
-  
-  
-  
-  
-
-  
-  
-  
-
 }
